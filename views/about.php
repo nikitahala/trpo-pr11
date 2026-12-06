@@ -1,0 +1,1 @@
+<p class="eyebrow">О ПРОЕКТЕ / 02</p><h1><?=e($page['store_name'])?></h1><p><?=e($page['tagline'])?>. КОНТУР — учебный MVC-магазин без фреймворка.</p>

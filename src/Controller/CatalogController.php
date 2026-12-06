@@ -1,0 +1,3 @@
+<?php namespace App\Controller;
+use App\Core\View;use App\Core\HttpError;use App\Repository\ProductRepository;
+final class CatalogController{public function __construct(private View $view,private ProductRepository $repo,private int $stage){}public function index():void{$raw=\field($_GET,'category');$category=$raw===''?null:\integer($_GET,'category');$sort=\field($_GET,'sort')==='price'?'price':'name';$categories=$this->stage===8?$this->repo->categories():[];$items=$this->repo->all($category,$sort);$this->view->render('catalog',compact('items','categories','category','sort'));}public function show():void{$item=$this->repo->find(\integer($_GET,'id'));if(!$item)throw new HttpError(404,'Товар не найден');$this->view->render('product',compact('item'));}}

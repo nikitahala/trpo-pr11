@@ -1,0 +1,1 @@
+<section class="panel"><p class="eyebrow">СИГНАЛ / <?=$status?></p><h1><?=e($message)?></h1><a class="button" href="/">На главную ↗</a></section>

@@ -1,0 +1,1 @@
+<section class="panel"><p class="eyebrow">✓ ПРИНЯТО</p><h1>Заказ оформлен.</h1><p>Номер: <?=e($receipt['id'])?></p><p>Доставка: <?=e($receipt['delivery'])?></p><h2><?=money($receipt['total'])?></h2><a class="button" href="/catalog">В каталог</a></section>

@@ -1,0 +1,1 @@
+<a href="/catalog">← Каталог</a><article class="card detail"><?php require $this->dir.'/card.php'; ?></article>

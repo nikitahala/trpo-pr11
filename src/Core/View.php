@@ -1,0 +1,2 @@
+<?php namespace App\Core;
+final class View{public function __construct(private string $dir,private int $stage){}public function render(string $template,array $data=[]):void{extract($data,EXTR_SKIP);$stage=$this->stage;$count=array_sum($_SESSION['cart']??[]);$flash=$_SESSION['flash']??'';unset($_SESSION['flash']);$token=$_SESSION['csrf'];require $this->dir.'/layout.php';}public function error(int $status,string $message):void{http_response_code($status);$this->render('error',compact('status','message'));}}

@@ -1,0 +1,2 @@
+<?php namespace App\Core;
+final class Router{private array $routes=[];public function add(string $method,string $path,callable $action):void{$this->routes[$path][$method]=$action;}public function dispatch(string $method,string $path):void{if(!isset($this->routes[$path]))throw new HttpError(404,'Страница не найдена');if(!isset($this->routes[$path][$method])){header('Allow: '.implode(', ',array_keys($this->routes[$path])));throw new HttpError(405,'Метод не поддерживается');}($this->routes[$path][$method])();}}
